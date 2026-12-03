@@ -15,7 +15,7 @@ export function SiteSettingsPage() {
   const isAdmin = user && CONFIG.ADMIN.EMAILS.includes(user.email?.toLowerCase())
 
   const [settings, setSettings] = useState({
-    siteName: "RoninDesignz",
+    siteName: "Iterum",
     siteDescription: "Portfolio of Ronin Beerwinkel",
     heroTitle: "Portfolio of Ronin Beerwinkel",
     heroSubtitle: "Where creative vision meets innovative design",

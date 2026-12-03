@@ -5,7 +5,7 @@
 export const projects = [
   {
     id: 1,
-    title: "RoninDesignz Portfolio Website",
+    title: "Iterum Portfolio Website",
     description: "A modern portfolio website featuring an interactive project gallery, admin login, and immersive visuals.",
     longDescription: "Built a full-stack portfolio platform that combines a responsive React frontend with serverless APIs. The experience centers on a visually rich project gallery, polished UI/UX, and an admin workflow for managing content. The site is optimized for smooth navigation, clear project storytelling, and a professional presentation across devices.",
     image: "/images/projects/3d/Screenshot (1).png",
@@ -541,7 +541,7 @@ export const projects = [
   },
   {
     id: 10,
-    title: "RoninDesignz - Full-Stack Portfolio Platform",
+    title: "Iterum - Full-Stack Portfolio Platform",
     description: "A modern, professional full-stack web application featuring user authentication, member management, interactive 3D visualizations, and a dynamic portfolio showcase. Built with React, Express.js, and Three.js using atomic design principles.",
     longDescription: "Developed a comprehensive full-stack portfolio platform that combines modern web technologies with interactive 3D experiences. The application features a complete authentication system with user registration and login functionality, member management API, and a dynamic portfolio showcase for 3D renders and projects. Built using atomic design principles, the frontend is constructed with React 18, Vite, and Shadcn UI components, providing a clean, maintainable codebase. The backend is powered by Express.js with RESTful API endpoints for member management and authentication. The platform includes interactive Three.js scenes with advanced shader effects, parallax scrolling animations, and a responsive design that works seamlessly across all devices. Form validation, error handling, and a centralized configuration system ensure robust functionality. The application serves as both a portfolio showcase and a demonstration of full-stack development capabilities, integrating frontend interactivity with backend data management.",
     image: "/images/projects/3d/Screenshot (5).png",
