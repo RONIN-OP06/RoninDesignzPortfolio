@@ -1,4 +1,4 @@
-# The portfolio is plain files in site/. No build, no functions, no accounts, nothing to break into.
+# The portfolio is plain files in site/. No build, no functions (the old netlify/ folder was removed on purpose), no accounts.
 [build]
   command = "cd site && node check.mjs"
   publish = "site"
