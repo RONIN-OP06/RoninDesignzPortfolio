@@ -8,7 +8,7 @@ ROOMS = [
   A('hand-01', 'Open hand, pencil and pen'), A('hand-02', 'Reaching hand, pen'), A('hand-03', 'Hand holding a stone, pen'), A('hand-04', 'Hands making a cup, pen'), A('hand-05', 'Hand and smoke, pen'),
   A('hand-06', 'Hands and roots, pen'), A('hand-07', 'Hands and roots, before the ink'), A('hand-08', 'Child in cupped hands, pencil'), A('hand-09', 'Child in cupped hands, detail'), A('hand-10', 'Child in cupped hands, in progress'), A('hand-11', 'Child in cupped hands, first pass')]),
  ('manga', 'Streamers', 'Pages from a manga, drawn by hand.', [A(f'manga-{n}', 'Streamers, opening page' if n == 0 else f'Streamers, page {n}') for n in range(7)]),
- ('paint', 'Paint and ink', 'Paintings, places that do not exist, and a self-portrait with the strings showing.', [
+ ('paint', 'Paint and ink', 'Paintings, places that do not exist, and a self-portrait with the strings showing. I take commissions.', [
   A('bias-self', 'Bias Self, self-portrait'), A('street', 'Street, white on black'), A('moonlight', 'Moonlight, painting'), A('sunset', 'Sunset, painting'), A('stairs', 'Stairs, perspective study in pen'), A('cove', 'Cove, digital painting'), A('monster', 'Creature sketch')]),
  ('models', '3D models', 'Modelled and rendered in Blender. The bunk bed was for The Makers Shed, a carpentry company in Durbanville. Drag the ring to turn it.', [
   ('can', 'Red Bull can, animation', 'video/can.mp4'), ('ring', 'Emerald ring, animation', 'video/ring.mp4'), A('doorway', 'Doorway'), A('bed-1', 'Bunk bed for The Makers Shed'), A('bed-2', 'Bunk bed, from above'), A('bed-3', 'Bunk bed in wood'),
@@ -22,7 +22,7 @@ def item(f, t, v):
     w, h = size(f); t = html.escape(t)
     return f'        <li><button type="button" data-art="{f}"{f" data-video={chr(34)}{v}{chr(34)}" if v else ""}><img src="art/{f}.webp" alt="{t}" width="{w}" height="{h}" loading="lazy"></button></li>'
 def room(i, k, title, text, arts):
-    more = '      <a class="go" href="https://ikarus-studio.pages.dev/?from=portfolio">Open Ikarus</a>\n' if k == 'software' else ''
+    more = {'software': '      <a class="go" href="https://ikarus-studio.pages.dev/?from=portfolio">Open Ikarus</a>\n', 'paint': '      <a class="go" href="mailto:ronindesignz123@gmail.com?subject=Art%20commission">Commission art</a>\n'}.get(k, '')
     return f'''  <section class="room" id="{k}" data-stop="{k}">
     <div class="words">
       <h2>{title}</h2>
@@ -37,11 +37,11 @@ page = '''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ronin Beerwinkel | Drawing, 3D and software</title>
-<meta name="description" content="Drawings, manga, paintings, 3D models and software by Ronin Beerwinkel, Cape Town.">
+<meta name="description" content="Drawings, manga, paintings, 3D models and software by Ronin Beerwinkel, Cape Town. Open to art commissions.">
 <meta name="theme-color" content="#0b0d10">
 <link rel="canonical" href="https://ronindesignz.netlify.app/">
 <meta property="og:title" content="Ronin Beerwinkel">
-<meta property="og:description" content="Drawings, manga, paintings, 3D models and software. Cape Town.">
+<meta property="og:description" content="Drawings, manga, paintings, 3D models and software. Open to art commissions.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ronindesignz.netlify.app/img/share.jpg">
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
@@ -50,6 +50,8 @@ page = '''<!doctype html>
 <script src="live.js"></script>
 <script defer src="vendor/three.min.js"></script>
 <script defer src="viewer.js"></script>
+<script defer src="ring.js"></script>
+<script defer src="figure.js"></script>
 <script defer src="scene.js"></script>
 </head>
 <body>
@@ -70,8 +72,8 @@ page = '''<!doctype html>
   <section class="contact" id="contact" data-stop="out">
     <div class="words">
       <h2>Work with me</h2>
-      <p>I am open to freelance projects and full-time work.</p>
-      <div class="ways"><a class="go" href="mailto:ronindesignz123@gmail.com">Email me</a><a class="quiet" href="https://wa.me/27657365099">WhatsApp</a><a class="quiet" href="resume/Ronin-Beerwinkel-CV.pdf">Read my CV</a></div>
+      <p>I am open to art commissions, freelance projects and full-time work.</p>
+      <div class="ways"><a class="go" href="mailto:ronindesignz123@gmail.com">Email me</a><a class="quiet" href="mailto:ronindesignz123@gmail.com?subject=Art%20commission">Commission art</a><a class="quiet" href="https://wa.me/27657365099">WhatsApp</a><a class="quiet" href="resume/Ronin-Beerwinkel-CV.pdf">Read my CV</a></div>
       <p class="plain">ronindesignz123@gmail.com<br>+27 65 736 5099</p>
     </div>
   </section>

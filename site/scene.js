@@ -39,16 +39,14 @@ const doorway = (to, z, lit) => { // a dark wall with an opening and white light
   add(to, new T.PlaneGeometry(9, 15), glowMat(pool, '#5f86c9', .5), x, h * .48, z + .06);
   // the light on the floor widens towards you
   const beam = paint(256, 512, (g, W, H) => { const l = g.createLinearGradient(0, 0, 0, H); l.addColorStop(0, '#ffffff'); l.addColorStop(.35, '#7f8fa8'); l.addColorStop(1, '#000000'); g.fillStyle = l; g.fillRect(0, 0, W, H); });
-  const L = 11, near = [x - 4.6, x + 2.4], g = new T.BufferGeometry(), P = [], U = [], I = [], n = 24; for (let i = 0; i <= n; i++) { const t = i / n; P.push(lerp(x - w / 2, near[0], t), .012, z + t * L, lerp(x + w / 2, near[1], t), .012, z + t * L); U.push(0, 1 - t, 1, 1 - t); if (i < n) I.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3); }
+  const L = 11, near = [x - 4.6, x + 5], g = new T.BufferGeometry(), P = [], U = [], I = [], n = 24; for (let i = 0; i <= n; i++) { const t = i / n; P.push(lerp(x - w / 2, near[0], t), .012, z + t * L, lerp(x + w / 2, near[1], t), .012, z + t * L); U.push(0, 1 - t, 1, 1 - t); if (i < n) I.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3); }
   g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); const b = add(to, g, glowMat(beam, lit, .85)); b.material.side = T.DoubleSide;
   add(to, new T.PlaneGeometry(26, 26).rotateX(-PI / 2), glowMat(pool, '#24405f', .55), x - 1, .006, z + 3);
 };
-const walker = (() => {
-  const g = new T.Group(), m = flat({ color: '#07090c', fog: false }), limb = (l, r, x, y) => { const p = new T.Group(); p.position.set(x, y, 0); add(p, new T.CapsuleGeometry(r, l, 4, 8), m, 0, -l / 2, 0); g.add(p); return p; };
-  add(g, new T.CylinderGeometry(.13, .185, .72, 16), m, 0, .98, 0).scale.z = .7; add(g, new T.SphereGeometry(.135, 16, 10), m, 0, 1.33, 0).scale.set(1, .5, .7); add(g, new T.CylinderGeometry(.045, .055, .12, 10), m, 0, 1.42, 0); add(g, new T.SphereGeometry(.09, 16, 12), m, 0, 1.53, 0).scale.y = 1.15; g.scale.setScalar(.86); const a = limb(.66, .055, -.07, .715), b = limb(.66, .055, .07, .715), c = limb(.5, .04, -.165, 1.29), d = limb(.5, .04, .165, 1.29);
-  const sh = paint(64, 256, (q, w, h) => { const l = q.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(0,0,0,.95)'); l.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = l; q.beginPath(); q.moveTo(w * .36, 0); q.lineTo(w * .64, 0); q.lineTo(w * .86, h); q.lineTo(w * .14, h); q.fill(); });
-  const s = add(g, new T.PlaneGeometry(.95, 4.4).rotateX(-PI / 2), flat({ map: sh, transparent: true, depthWrite: false, fog: false }), -.33, .02, 2.1); s.rotation.y = -.16; s.renderOrder = 3; hall.add(g);
-  return (t, go) => { const k = t * 4.6; g.position.set(DOOR.x - .5 + go * .45, abs(sin(k)) * .018, DOOR.z + 5 - go * 4.6); a.rotation.x = sin(k) * .5; b.rotation.x = -sin(k) * .5; c.rotation.x = -sin(k) * .4; d.rotation.x = sin(k) * .4; };
+const walker = (() => { // the figure from the Doorway render (figure.js), lit only from the door ahead: a dark body with a bright edge
+  const edge = paint(256, 256, (g, w) => { const im = g.createImageData(w, w); for (let i = 0; i < w * w; i++) { const x = (i % w) / w * 2 - 1, y = 1 - floor(i / w) / w * 2, r = min(1, Math.hypot(x, y)), k = clamp((r - .70) / .27) ** 1.7 * clamp(.55 - x * .9 + y * .45), e = clamp(.5 - x * .4) * .035 * r; im.data.set([(k * 214 + e * 120), (k * 230 + e * 160), (k * 255 + e * 230), 255].map(v => min(255, v + 3)), i * 4); } g.putImageData(im, 0, 0); });
+  const from = V(DOOR.x + (small() ? .75 : 1.25), 0, DOOR.z + 3.9), to = V(DOOR.x + .1, 0, DOOR.z - .5), way = to.clone().sub(from), long = way.length(), f = window.makeFigure(T, edge, V(DOOR.x - .1, 3.1, DOOR.z - 1.1)); f.group.rotation.y = Math.atan2(way.x, way.z); hall.add(f.group);
+  return (t, go) => { const s = (1 - exp(-t * .75)) * 1.7 - 1.7 + .07 + go * long; f.group.position.copy(from).addScaledVector(way, (s - .07) / long); f.walk(s); };   // walks in when the page opens, then on with the scroll
 })();
 doorway(hall, DOOR.z, '#e4eeff');
 const DUST = lite ? 260 : 700, dust = (() => { const p = new Float32Array(DUST * 3); for (let i = 0; i < DUST; i++) p.set([(random() - .5) * 22, random() * 8, (random() - .5) * 26], i * 3); const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); const d = new T.Points(g, new T.PointsMaterial({ map: pool, color: '#9fb6d8', size: .05, transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false })); d.frustumCulled = false; scene.add(d); return d; })();
@@ -77,10 +75,7 @@ const build = kind.map((k, i) => {
   }
   let ring = null;
   if (k === 'models') { // the emerald ring again, this time live
-    ring = new T.Group(); ring.position.set(.05, 1.72, 1.6); g.add(ring); const gold = new T.MeshStandardMaterial({ color: '#ffc04a', roughness: .16, metalness: 1, envMapIntensity: 1.9 }), gem = new T.MeshStandardMaterial({ color: '#19c26b', roughness: .04, metalness: .92, flatShading: true, envMapIntensity: 2.6, emissive: '#035a2c', emissiveIntensity: .5 });
-    const band = add(ring, new T.TorusGeometry(.74, .085, 20, 96), gold); band.scale.z = 1.5; add(ring, new T.CylinderGeometry(.17, .1, .12, 24), gold, 0, .8, 0);
-    const stone = new T.Group(); stone.position.y = 1.2; ring.add(stone); add(stone, new T.CylinderGeometry(.3, .52, .17, 12), gem, 0, .09, 0); add(stone, new T.CylinderGeometry(.52, .02, .42, 12), gem, 0, -.21, 0).rotation.y = PI / 12;
-    for (let q = 0; q < 4; q++) { const a = q * PI / 2 + PI / 4, c = new T.CatmullRomCurve3([V(cos(a) * .1, .82, sin(a) * .1), V(cos(a) * .36, 1.0, sin(a) * .36), V(cos(a) * .5, 1.24, sin(a) * .5)]); add(ring, new T.TubeGeometry(c, 12, .034, 8), gold); add(ring, new T.SphereGeometry(.052, 12, 10), gold, cos(a) * .49, 1.26, sin(a) * .49); }
+    ring = window.makeRing(T, gl, lite); ring.position.set(.05, 1.6, 1.6); g.add(ring);   // ring.js
     add(g, new T.CylinderGeometry(.62, .62, .72, 64), new T.MeshStandardMaterial({ color: '#1a1f26', roughness: .3, metalness: .4 }), .05, .36, 1.6);
   }
   add(g, new T.PlaneGeometry(13, 13).rotateX(-PI / 2), glowMat(pool, '#51698c', .34), 0, .01, .6).keep = true; add(g, new T.PlaneGeometry(12, 9), glowMat(pool, '#3a5375', .26), 0, 2.9, -4).keep = true;
