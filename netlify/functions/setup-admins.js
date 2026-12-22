@@ -14,12 +14,12 @@ import { successResponse, errorResponse, handleOptions, handleMethodNotAllowed }
 const ADMIN_ACCOUNTS = [
   {
     email: 'roninsyoutub123@gmail.com',
-    password: '1NCORRECT1!a',
+    password: process.env.ADMIN_PASSWORD,
     name: 'Admin User 1'
   },
   {
     email: 'ronindesignz123@gmail.com',
-    password: '1NCORRECT1a',
+    password: process.env.ADMIN_PASSWORD,
     name: 'Admin User 2'
   }
 ];
@@ -33,6 +33,12 @@ export const handler = async (event, context) => {
 
   if (event.httpMethod !== 'POST') {
     return handleMethodNotAllowed(['POST']);
+  }
+
+  // The password lives only in Netlify's ADMIN_PASSWORD setting, never in this file (the repo is public).
+  // Without it this endpoint does nothing, so a stranger cannot reset the admin accounts.
+  if ((process.env.ADMIN_PASSWORD || '').length < 14) {
+    return errorResponse('Admin setup is switched off', 403);
   }
 
 
