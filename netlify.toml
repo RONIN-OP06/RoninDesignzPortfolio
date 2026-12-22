@@ -1,44 +1,26 @@
+# The portfolio is plain files in site/. No build, no functions, no accounts, nothing to break into.
 [build]
-  command = "npm run build"
-  publish = "dist"
-  functions = "netlify/functions"
+  command = "cd site && node check.mjs"
+  publish = "site"
 
+# Old addresses from the previous site
 [[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-
+  from = "/portfolio/*"
+  to = "/"
+  status = 301
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/about"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/#contact"
+  status = 301
 
-[build.environment]
-  NODE_VERSION = "18"
-  # Admin emails - PRIORITY: Admin login takes priority
-  ADMIN_EMAILS = "ronindesignz123@gmail.com,roninsyoutub123@gmail.com"
-  # Database: Netlify Blobs (built in) — no external DB, account, or secret key.
-  # (Migrated off Fauna, whose hosted service shut down on 2025-05-30.)
-
-# Function configuration - optimized for production
-[functions]
-  node_bundler = "esbuild"
-  included_files = ["netlify/data/**"]
-  # Optimize function execution
-  [functions."*"]
-    node_bundler = "esbuild"
-
-# Headers for security and performance
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-
-[[headers]]
-  for = "/.netlify/functions/*"
-  [headers.values]
-    Access-Control-Allow-Origin = "*"
-    Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
-    Access-Control-Allow-Headers = "Content-Type, Authorization"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

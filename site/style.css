@@ -1,0 +1,41 @@
+/* Ronin Beerwinkel's portfolio: a dark hall, one lit doorway, and rooms of work behind it. */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 115%; font-display: swap; }
+:root { color-scheme: dark; --bg: #0b0d10; --ink: #eef2f7; --muted: #a9b4c1; --line: #2a313a; --light: #dfeaff; }
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 18px/1.6 Archivo, system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2 { font-weight: 700; font-stretch: 112%; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 20px; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.6vw, 92px); } h2 { font-size: clamp(38px, 5vw, 80px); }
+p { margin: 0 0 26px; max-width: 44ch; } a { color: var(--light); } img, video { display: block; max-width: 100%; height: auto; }
+header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; padding: 24px clamp(20px, 5vw, 72px); }
+header a { color: var(--ink); text-decoration: none; padding: 6px 0; } header a:hover { text-decoration: underline; text-underline-offset: 5px; } .name { font-weight: 700; } nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
+.go, .quiet { display: inline-block; font: inherit; font-weight: 600; padding: 12px 24px; border-radius: 6px; border: 1px solid var(--light); text-decoration: none; cursor: pointer; margin: 0 8px 10px 0; background: var(--light); color: #0b0d10; }
+.go:hover { background: #fff; } .quiet { background: #0b0d10a0; color: var(--ink); border-color: #56616f; } .quiet:hover { border-color: var(--light); }
+:focus-visible { outline: 3px solid #8fb0ff; outline-offset: 3px; }
+section { padding: clamp(72px, 10vw, 150px) clamp(20px, 5vw, 72px); } .plain { color: var(--muted); font-size: 16px; margin: 18px 0 0; }
+
+/* Without the 3D: a plain gallery. */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: 100svh; } .hero .door { justify-self: end; max-height: 78svh; width: auto; }
+.wall { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; } .wall button { all: unset; cursor: pointer; display: block; } .wall button:focus-visible { outline: 3px solid #8fb0ff; outline-offset: 3px; }
+.wall img { height: clamp(150px, 21vw, 290px); width: auto; border-radius: 3px; } .wall button:hover img { filter: brightness(1.12); }
+
+/* With the 3D: words on one side, the room on the other (scene.js). */
+.stage, .flash { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; } .stage { z-index: 0; opacity: 0; transition: opacity .9s; } .ready .stage { opacity: 1; }
+.flash { z-index: 1; background: #e9f1ff; opacity: 0; pointer-events: none; }
+.live main { position: relative; z-index: 2; } .live section { min-height: 175svh; padding-block: 0; pointer-events: none; } .live section .words { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: min(40%, 560px); text-shadow: 0 1px 18px #0b0d10, 0 0 3px #0b0d10; }
+.live .words > * { pointer-events: auto; } .live .words .go, .live .words .quiet { text-shadow: none; } .live .room:nth-child(odd) .words { margin-left: auto; width: 36%; } .live .hero { display: block; } .live .hero .door { display: none; } .live .contact { min-height: 100svh; }
+.live .wall { display: none; } html.live { touch-action: pan-y; }   /* the pictures hang in the scene instead; See all opens the same list */
+.live .pick { cursor: pointer; }
+
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: #07090bf2; color: var(--ink); } .viewer::backdrop { background: #07090b; }
+.viewer figure { margin: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .hold { display: grid; place-items: center; min-height: 0; padding: 60px clamp(12px, 7vw, 110px) 12px; } .hold > * { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; min-height: 0; }
+figcaption { text-align: center; padding: 8px 20px 26px; } .count { color: var(--muted); margin-left: 10px; }
+.viewer > button { position: absolute; font: 26px/1 Archivo, sans-serif; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #56616f; background: #0b0d10c0; color: var(--ink); cursor: pointer; } .viewer > button:hover { border-color: var(--light); }
+.shut { top: 14px; right: 14px; } .back { left: 14px; top: calc(50% - 26px); } .next { right: 14px; top: calc(50% - 26px); }
+
+@media (max-width: 800px) {
+  body { font-size: 17px; } header { padding: 18px 20px 44px; font-size: 16px; background: linear-gradient(#0b0d10f5 55%, #0b0d1000); } h1 { font-size: 40px; } h2 { font-size: 38px; } p { margin-bottom: 18px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 120px; } .hero .door { justify-self: start; max-height: 50svh; }
+  .live section { min-height: 165svh; } .live section .words, .live .room:nth-child(odd) .words { width: 100%; justify-content: flex-end; padding-bottom: 7svh; margin: 0; } .live section .words::before { content: ""; position: absolute; inset: 45% -20px 0; z-index: -1; background: linear-gradient(#0b0d1000, #0b0d10e6 45%); pointer-events: none; }
+  .back, .next { top: auto !important; bottom: 14px; } figcaption { padding-inline: 76px; }
+}

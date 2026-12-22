@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronin Beerwinkel | Drawing, 3D and software</title>
+<meta name="description" content="Drawings, manga, paintings, 3D models and software by Ronin Beerwinkel, Cape Town.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://ronindesignz.netlify.app/">
+<meta property="og:title" content="Ronin Beerwinkel">
+<meta property="og:description" content="Drawings, manga, paintings, 3D models and software. Cape Town.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ronindesignz.netlify.app/img/share.jpg">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="live.js"></script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="scene.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="#top">Ronin Beerwinkel</a>
+  <nav aria-label="Site"><a href="#hands">Drawing</a><a href="#models">3D</a><a href="#software">Software</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="hero" id="top" data-stop="door">
+    <div class="words">
+      <h1>I draw it, model it, then build it.</h1>
+      <p>Ronin Beerwinkel. Drawing, 3D and software, from Cape Town.</p>
+      <a class="go" href="#hands">Come in</a>
+    </div>
+    <img class="door" src="art/doorway.webp" alt="A small figure walking towards a tall, bright doorway." width="1080" height="1080">
+  </section>
+  <section class="room" id="hands" data-stop="hands">
+    <div class="words">
+      <h2>Hands</h2>
+      <p>Eleven studies in pen and pencil.</p>
+      <button type="button" class="go all">See all 11</button>
+    </div>
+    <ul class="wall">
+        <li><button type="button" data-art="hand-01"><img src="art/hand-01.webp" alt="Open hand, pencil and pen" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-02"><img src="art/hand-02.webp" alt="Reaching hand, pen" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-03"><img src="art/hand-03.webp" alt="Hand holding a stone, pen" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-04"><img src="art/hand-04.webp" alt="Hands making a cup, pen" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-05"><img src="art/hand-05.webp" alt="Hand and smoke, pen" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-06"><img src="art/hand-06.webp" alt="Hands and roots, pen" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-07"><img src="art/hand-07.webp" alt="Hands and roots, before the ink" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-08"><img src="art/hand-08.webp" alt="Child in cupped hands, pencil" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-09"><img src="art/hand-09.webp" alt="Child in cupped hands, detail" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-10"><img src="art/hand-10.webp" alt="Child in cupped hands, in progress" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="hand-11"><img src="art/hand-11.webp" alt="Child in cupped hands, first pass" width="1080" height="1080" loading="lazy"></button></li>
+    </ul>
+  </section>
+  <section class="room" id="manga" data-stop="manga">
+    <div class="words">
+      <h2>Streamers</h2>
+      <p>Pages from a manga, drawn by hand.</p>
+      <button type="button" class="go all">See all 7</button>
+    </div>
+    <ul class="wall">
+        <li><button type="button" data-art="manga-0"><img src="art/manga-0.webp" alt="Streamers, opening page" width="1026" height="1282" loading="lazy"></button></li>
+        <li><button type="button" data-art="manga-1"><img src="art/manga-1.webp" alt="Streamers, page 1" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="manga-2"><img src="art/manga-2.webp" alt="Streamers, page 2" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="manga-3"><img src="art/manga-3.webp" alt="Streamers, page 3" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="manga-4"><img src="art/manga-4.webp" alt="Streamers, page 4" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="manga-5"><img src="art/manga-5.webp" alt="Streamers, page 5" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="manga-6"><img src="art/manga-6.webp" alt="Streamers, page 6" width="1080" height="1350" loading="lazy"></button></li>
+    </ul>
+  </section>
+  <section class="room" id="paint" data-stop="paint">
+    <div class="words">
+      <h2>Paint and ink</h2>
+      <p>Paintings, places that do not exist, and a self-portrait with the strings showing.</p>
+      <button type="button" class="go all">See all 7</button>
+    </div>
+    <ul class="wall">
+        <li><button type="button" data-art="bias-self"><img src="art/bias-self.webp" alt="Bias Self, self-portrait" width="725" height="1126" loading="lazy"></button></li>
+        <li><button type="button" data-art="street"><img src="art/street.webp" alt="Street, white on black" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="moonlight"><img src="art/moonlight.webp" alt="Moonlight, painting" width="1079" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="sunset"><img src="art/sunset.webp" alt="Sunset, painting" width="1080" height="1350" loading="lazy"></button></li>
+        <li><button type="button" data-art="stairs"><img src="art/stairs.webp" alt="Stairs, perspective study in pen" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="cove"><img src="art/cove.webp" alt="Cove, digital painting" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="monster"><img src="art/monster.webp" alt="Creature sketch" width="1080" height="1080" loading="lazy"></button></li>
+    </ul>
+  </section>
+  <section class="room" id="models" data-stop="models">
+    <div class="words">
+      <h2>3D models</h2>
+      <p>Modelled and rendered in Blender. The bunk bed was for The Makers Shed, a carpentry company in Durbanville. Drag the ring to turn it.</p>
+      <button type="button" class="go all">See all 13</button>
+    </div>
+    <ul class="wall">
+        <li><button type="button" data-art="can" data-video="video/can.mp4"><img src="art/can.webp" alt="Red Bull can, animation" width="1350" height="759" loading="lazy"></button></li>
+        <li><button type="button" data-art="ring" data-video="video/ring.mp4"><img src="art/ring.webp" alt="Emerald ring, animation" width="1350" height="759" loading="lazy"></button></li>
+        <li><button type="button" data-art="doorway"><img src="art/doorway.webp" alt="Doorway" width="1080" height="1080" loading="lazy"></button></li>
+        <li><button type="button" data-art="bed-1"><img src="art/bed-1.webp" alt="Bunk bed for The Makers Shed" width="894" height="509" loading="lazy"></button></li>
+        <li><button type="button" data-art="bed-2"><img src="art/bed-2.webp" alt="Bunk bed, from above" width="823" height="538" loading="lazy"></button></li>
+        <li><button type="button" data-art="bed-3"><img src="art/bed-3.webp" alt="Bunk bed in wood" width="655" height="470" loading="lazy"></button></li>
+        <li><button type="button" data-art="cupboard-1"><img src="art/cupboard-1.webp" alt="Cupboard" width="428" height="506" loading="lazy"></button></li>
+        <li><button type="button" data-art="cupboard-2"><img src="art/cupboard-2.webp" alt="Cupboard with glass doors" width="490" height="538" loading="lazy"></button></li>
+        <li><button type="button" data-art="cupboard-3"><img src="art/cupboard-3.webp" alt="Cupboard, handle detail" width="729" height="531" loading="lazy"></button></li>
+        <li><button type="button" data-art="cupboard-4"><img src="art/cupboard-4.webp" alt="Cupboard, before materials" width="382" height="516" loading="lazy"></button></li>
+        <li><button type="button" data-art="shelf-1"><img src="art/shelf-1.webp" alt="Bookshelf, painted" width="832" height="527" loading="lazy"></button></li>
+        <li><button type="button" data-art="shelf-2"><img src="art/shelf-2.webp" alt="Bookshelf, wood" width="542" height="469" loading="lazy"></button></li>
+        <li><button type="button" data-art="grinder"><img src="art/grinder.webp" alt="Inside a grinder" width="1350" height="759" loading="lazy"></button></li>
+    </ul>
+  </section>
+  <section class="room" id="software" data-stop="software">
+    <div class="words">
+      <h2>Software</h2>
+      <p>I also build engineering tools, study software and a physics game. They live on their own site, Ikarus, and you can try them there.</p>
+      <a class="go" href="https://ikarus-studio.pages.dev/?from=portfolio">Open Ikarus</a>
+      <button type="button" class="quiet all">See all 4</button>
+    </div>
+    <ul class="wall">
+        <li><button type="button" data-art="shot-unaforge"><img src="art/shot-unaforge.webp" alt="Unaforge, a stress simulation" width="1600" height="612" loading="lazy"></button></li>
+        <li><button type="button" data-art="shot-kunektor"><img src="art/shot-kunektor.webp" alt="Kunektor, a circuit and its waveform" width="1400" height="850" loading="lazy"></button></li>
+        <li><button type="button" data-art="shot-game"><img src="art/shot-game.webp" alt="Physics Playground" width="1280" height="800" loading="lazy"></button></li>
+        <li><button type="button" data-art="shot-bench"><img src="art/shot-bench.webp" alt="The NGI Bench" width="1155" height="810" loading="lazy"></button></li>
+    </ul>
+  </section>
+  <section class="contact" id="contact" data-stop="out">
+    <div class="words">
+      <h2>Work with me</h2>
+      <p>I am open to freelance projects and full-time work.</p>
+      <div class="ways"><a class="go" href="mailto:ronindesignz123@gmail.com">Email me</a><a class="quiet" href="https://wa.me/27657365099">WhatsApp</a><a class="quiet" href="resume/Ronin-Beerwinkel-CV.pdf">Read my CV</a></div>
+      <p class="plain">ronindesignz123@gmail.com<br>+27 65 736 5099</p>
+    </div>
+  </section>
+</main>
+<dialog class="viewer" aria-label="Picture viewer">
+  <figure><div class="hold"></div><figcaption><span class="title"></span> <span class="count"></span></figcaption></figure>
+  <button type="button" class="shut" aria-label="Close">&times;</button><button type="button" class="step back" aria-label="Previous">&#8592;</button><button type="button" class="step next" aria-label="Next">&#8594;</button>
+</dialog>
+</body>
+</html>
